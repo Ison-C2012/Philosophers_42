@@ -6,7 +6,7 @@
 /*   By: keitotak <keitotak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 15:57:28 by keitotak          #+#    #+#             */
-/*   Updated: 2026/05/25 21:51:56 by keitotak         ###   ########.fr       */
+/*   Updated: 2026/06/04 18:09:29 by keitotak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 static void	set_flag(t_shared *shared)
 {
 	pthread_mutex_lock(&shared->flag);
-	shared->stop_flag = 1;
+	shared->stop_flag = FLAG_UP;
 	pthread_mutex_unlock(&shared->flag);
 }
 
@@ -74,7 +74,7 @@ static void	*waiter_routine(void *p)
 
 	philos = (t_philo *)p;
 	while ((check_termination(philos)) && (check_starvation(philos)))
-		usleep(100);
+		usleep(TIME_TO_USLEEP_FOR_WAITER);
 	return (NULL);
 }
 

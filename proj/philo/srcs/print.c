@@ -6,7 +6,7 @@
 /*   By: keitotak <keitotak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/11 15:00:36 by keitotak          #+#    #+#             */
-/*   Updated: 2026/05/29 23:11:05 by keitotak         ###   ########.fr       */
+/*   Updated: 2026/06/04 18:15:04 by keitotak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ void	err_msg(void)
 void	print_died(t_philo *p, char *s)
 {
 	pthread_mutex_lock(&p->shared->print);
-	printf("%lld %d %s\n", get_elapsed_time(p->shared) / 1000, p->id, s);
+	printf("%lld %d %s\n", get_elapsed_time(p->shared) / MS_TO_US, p->id, s);
 	pthread_mutex_unlock(&p->shared->print);
 }
 
@@ -49,6 +49,6 @@ void	print_status(t_philo *p, char *s)
 		return ;
 	}
 	pthread_mutex_unlock(&p->shared->flag);
-	printf("%lld %d %s\n", get_elapsed_time(p->shared) / 1000, p->id, s);
+	printf("%lld %d %s\n", get_elapsed_time(p->shared) / MS_TO_US, p->id, s);
 	pthread_mutex_unlock(&p->shared->print);
 }

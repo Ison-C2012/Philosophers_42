@@ -6,7 +6,7 @@
 /*   By: keitotak <keitotak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/05 21:58:38 by keitotak          #+#    #+#             */
-/*   Updated: 2026/05/26 00:40:00 by keitotak         ###   ########.fr       */
+/*   Updated: 2026/06/04 18:01:25 by keitotak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void	take_forks(t_philo *p)
 
 	right_fork_nb = p->id - 1;
 	left_fork_nb = p->id % p->shared->nb_philo;
-	if (p->id == 1)
+	if (p->id == ID_ONE)
 	{
 		take_a_fork(p, left_fork_nb);
 		take_a_fork(p, right_fork_nb);

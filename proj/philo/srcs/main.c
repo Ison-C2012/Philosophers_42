@@ -6,7 +6,7 @@
 /*   By: keitotak <keitotak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/03 18:00:12 by keitotak          #+#    #+#             */
-/*   Updated: 2026/05/29 21:26:24 by keitotak         ###   ########.fr       */
+/*   Updated: 2026/06/04 17:48:36 by keitotak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,9 @@ static int	init_shared(t_shared *shared, char **av)
 	if (!is_positive_numbers(av) || is_overflow(av))
 		return (err_msg(), EXIT_FAILURE);
 	shared->nb_philo = ft_atoi(av[0]);
-	shared->time_to_die = (long long) ft_atoi(av[1]) * 1000;
-	shared->time_to_eat = (long long) ft_atoi(av[2]) * 1000;
-	shared->time_to_sleep = (long long) ft_atoi(av[3]) * 1000;
+	shared->time_to_die = (long long) ft_atoi(av[1]) * MS_TO_US;
+	shared->time_to_eat = (long long) ft_atoi(av[2]) * MS_TO_US;
+	shared->time_to_sleep = (long long) ft_atoi(av[3]) * MS_TO_US;
 	shared->time_to_think = shared->time_to_die - shared->time_to_eat
 		- shared->time_to_sleep;
 	if (av[4] == NULL)
@@ -37,8 +37,8 @@ static int	init_shared(t_shared *shared, char **av)
 		shared->nb_must_eat = ft_atoi(av[4]);
 	shared->time_of_beginning = get_time_us();
 	shared->created_thread_nb = 0;
-	shared->start_flag = 0;
-	shared->stop_flag = 0;
+	shared->start_flag = FLAG_OFF;
+	shared->stop_flag = FLAG_OFF;
 	if (create_fork(shared))
 		return (EXIT_FAILURE);
 	if (init_mutex(shared))

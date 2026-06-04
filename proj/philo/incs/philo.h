@@ -6,7 +6,7 @@
 /*   By: keitotak <keitotak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/03 18:03:33 by keitotak          #+#    #+#             */
-/*   Updated: 2026/05/29 20:44:42 by keitotak         ###   ########.fr       */
+/*   Updated: 2026/06/04 18:14:23 by keitotak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,16 @@
 # include <limits.h>
 # include <pthread.h>
 # include <sys/time.h>
+
+# define S_TO_US 1000000
+# define MS_TO_US 1000
+# define FLAG_OFF 0
+# define FLAG_UP 1
+# define ID_ONE 1
+# define TIME_TO_USLEEP 1000
+# define TIME_TO_FT_USLEEP 500
+# define TIME_TO_USLEEP_FOR_WAITER 100
+# define TIME_TO_USLEEP_FOR_START 10
 
 typedef struct s_shared
 {
@@ -69,13 +79,13 @@ int			destroy_mutex(pthread_mutex_t *mutex, int i);
 //philo.c
 int			philo(t_shared *shared);
 
+//philo_helpher.c
+int			join_philo(t_philo *philos, int nb);
+int			destroy_mutex_philo(t_philo *philos, int nb);
+
 //philo_routine.c
 void		*philo_routine(void *p);
 bool		check_stop(t_shared *shared);
-
-//philo_helpher.c
-int			join_philo(t_philo *philos, int nb);
-int			destroy_mutex_philo(t_philo *philos, int i);
 
 //waiter.c
 int			waiter(t_philo *philos);

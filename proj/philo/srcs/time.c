@@ -6,7 +6,7 @@
 /*   By: keitotak <keitotak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 17:27:09 by keitotak          #+#    #+#             */
-/*   Updated: 2026/05/24 16:55:42 by keitotak         ###   ########.fr       */
+/*   Updated: 2026/06/04 18:06:41 by keitotak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ long long	get_time_us(void)
 	struct timeval	tv;
 
 	gettimeofday(&tv, NULL);
-	return ((long long) tv.tv_sec * 1000000 + tv.tv_usec);
+	return ((long long) tv.tv_sec * S_TO_US + tv.tv_usec);
 }
 
 long long	get_elapsed_time(t_shared *shared)
@@ -39,6 +39,6 @@ void	ft_usleep(long long time, t_shared *shared)
 	{
 		if (check_stop(shared))
 			break ;
-		usleep(500);
+		usleep(TIME_TO_FT_USLEEP);
 	}
 }
