@@ -6,7 +6,7 @@
 /*   By: keitotak <keitotak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 15:57:28 by keitotak          #+#    #+#             */
-/*   Updated: 2026/06/04 18:09:29 by keitotak         ###   ########.fr       */
+/*   Updated: 2026/06/06 22:46:32 by keitotak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,9 +88,3 @@ int	waiter(t_philo *philos)
 		return (EXIT_FAILURE);
 	return (EXIT_SUCCESS);
 }
-
-/*
-	long long timer=get_time_us();
-	loop();
-	printf("\n\n\033[31mloop time: %lld\033[0m\n\n", get_time_us() - timer);
-*/
